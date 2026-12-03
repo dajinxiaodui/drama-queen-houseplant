@@ -21,9 +21,14 @@ def main() -> int:
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
-    print(f"wrote {len(LINE)} chars to {os.path.join(out_dir, 'entry.txt')}")
+    # Read back and verify the file holds exactly the line, nothing else.
+    with open(path, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match the line exactly"
+    assert "\n" not in LINE, "entry must be a single line"
+    print(f"wrote {len(LINE)} chars to {path}")
     return 0
 
 
